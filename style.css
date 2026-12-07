@@ -1,0 +1,216 @@
+/* ============================================================
+   БАЗОВЫЕ СБРОСЫ И ПЕРЕМЕННЫЕ
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-primary: #3490de;       /* Основной цвет кнопок */
+  --color-primary-hover: #4aa3f0; /* Цвет кнопок при наведении */
+  --color-neon: #4fd1ff;          /* Неоновая рамка/акцент */
+  --color-error: #ff4d6d;         /* Цвет сообщений об ошибках */
+  --color-text: #eaf6ff;          /* Основной текст */
+  --color-text-dim: #9fb8cc;      /* Приглушённый текст */
+}
+
+/* ============================================================
+   ФОН СТРАНИЦЫ
+   Картинка background.jpg растягивается на весь экран,
+   контент центрируется через Flexbox.
+   ============================================================ */
+body {
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+  min-height: 100vh;
+
+  background-image: url('background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-color: #05070f; /* запасной тёмный фон, если картинки нет */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--color-text);
+  padding: 20px;
+}
+
+/* ============================================================
+   КОНТЕЙНЕР АВТОРИЗАЦИИ
+   Обе формы позиционируются в одной точке, чтобы при
+   переключении не «прыгала» верстка.
+   ============================================================ */
+.auth-screen {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  min-height: 520px; /* запас высоты под самую большую форму */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================
+   КАРТОЧКА ФОРМЫ (вход / регистрация)
+   Полупрозрачный тёмный фон + blur + неоновая рамка.
+   ============================================================ */
+.auth-card {
+  position: absolute; /* формы накладываются друг на друга */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+
+  padding: 40px 35px;
+  border-radius: 20px;
+
+  background: rgba(10, 20, 40, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(79, 209, 255, 0.5);
+  box-shadow: 0 0 25px rgba(79, 209, 255, 0.35),
+              inset 0 0 25px rgba(79, 209, 255, 0.08);
+
+  /* Плавное появление/исчезновение */
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Класс скрытия: плавно исчезает и сдвигается вниз */
+.auth-card.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, calc(-50% + 20px));
+  pointer-events: none;
+}
+
+.auth-title {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 12px rgba(79, 209, 255, 0.6);
+}
+
+/* ============================================================
+   ПОЛЯ ВВОДА
+   ============================================================ */
+.input-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  color: var(--color-text-dim);
+  letter-spacing: 0.5px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1rem;
+  color: var(--color-text);
+
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(79, 209, 255, 0.3);
+  border-radius: 10px;
+  outline: none;
+
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.input-group input::placeholder {
+  color: rgba(159, 184, 204, 0.6);
+}
+
+/* Подсветка поля при фокусе */
+.input-group input:focus {
+  border-color: var(--color-neon);
+  box-shadow: 0 0 12px rgba(79, 209, 255, 0.5);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================
+   КНОПКА ОТПРАВКИ ФОРМЫ
+   Цвет #3490de, белый текст, скруглённые углы,
+   неоновый hover-эффект.
+   ============================================================ */
+.btn-submit {
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  color: #ffffff;
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+
+  box-shadow: 0 0 15px rgba(52, 144, 222, 0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+              background-color 0.25s ease;
+}
+
+.btn-submit:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 25px rgba(79, 209, 255, 0.9),
+              0 0 45px rgba(52, 144, 222, 0.6);
+}
+
+.btn-submit:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ============================================================
+   ССЫЛКИ ПЕРЕКЛЮЧЕНИЯ ФОРМ
+   ============================================================ */
+.switch-text {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-text-dim);
+}
+
+.switch-link {
+  color: var(--color-neon);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.switch-link:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(79, 209, 255, 0.9);
+}
+
+/* ============================================================
+   СООБЩЕНИЯ ОБ ОШИБКАХ
+   ============================================================ */
+.form-error {
+  margin-top: -4px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: var(--color-error);
+  text-align: center;
+  text-shadow: 0 0 8px rgba(255, 77, 109, 0.6);
+}
+
+/* Скрытие элемента (используется для сообщений об ошибках) */
+.form-error.hidden {
+  display: none;
+}

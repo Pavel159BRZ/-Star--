@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Космическая одиссея — Авторизация</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       КОНТЕЙНЕР АВТОРИЗАЦИИ
+       Отображается сразу при загрузке страницы.
+       Внутри — две формы: вход (видима) и регистрация (скрыта).
+       ============================================================ -->
+  <main class="auth-screen">
+
+    <!-- ---------- ФОРМА ВХОДА (открыта по умолчанию) ---------- -->
+    <section id="loginForm" class="auth-card">
+      <h1 class="auth-title">Вход</h1>
+
+      <form id="loginFormEl" novalidate>
+        <div class="input-group">
+          <label for="loginNick">Ник</label>
+          <input type="text" id="loginNick" name="nick"
+                 placeholder="Введите ваш ник"
+                 autocomplete="username" required>
+        </div>
+
+        <div class="input-group">
+          <label for="loginPassword">Пароль</label>
+          <input type="password" id="loginPassword" name="password"
+                 placeholder="Введите пароль"
+                 autocomplete="current-password" required>
+        </div>
+
+        <!-- Сообщение об ошибке (скрыто по умолчанию) -->
+        <p id="loginError" class="form-error hidden"></p>
+
+        <button type="submit" class="btn-submit">Войти</button>
+      </form>
+
+      <p class="switch-text">
+        Еще нет аккаунта?
+        <a href="#" id="toRegister" class="switch-link">Зарегистрироваться</a>
+      </p>
+    </section>
+
+    <!-- ---------- ФОРМА РЕГИСТРАЦИИ (скрыта по умолчанию) ---------- -->
+    <section id="registerForm" class="auth-card hidden">
+      <h1 class="auth-title">Регистрация</h1>
+
+      <form id="registerFormEl" novalidate>
+        <div class="input-group">
+          <label for="regName">Имя</label>
+          <input type="text" id="regName" name="name"
+                 placeholder="Введите имя" required>
+        </div>
+
+        <div class="input-group">
+          <label for="regSurname">Фамилия</label>
+          <input type="text" id="regSurname" name="surname"
+                 placeholder="Введите фамилию" required>
+        </div>
+
+        <div class="input-group">
+          <label for="regNick">Ник</label>
+          <input type="text" id="regNick" name="nick"
+                 placeholder="Придумайте ник"
+                 autocomplete="username" required>
+        </div>
+
+        <div class="input-group">
+          <label for="regPassword">Пароль</label>
+          <input type="password" id="regPassword" name="password"
+                 placeholder="Придумайте пароль"
+                 autocomplete="new-password" required>
+        </div>
+
+        <div class="input-group">
+          <label for="regPasswordRepeat">Повторите пароль</label>
+          <input type="password" id="regPasswordRepeat" name="passwordRepeat"
+                 placeholder="Повторите пароль"
+                 autocomplete="new-password" required>
+        </div>
+
+        <!-- Сообщение об ошибке (скрыто по умолчанию) -->
+        <p id="registerError" class="form-error hidden"></p>
+
+        <button type="submit" class="btn-submit">Зарегистрироваться</button>
+      </form>
+
+      <p class="switch-text">
+        Уже есть аккаунт?
+        <a href="#" id="toLogin" class="switch-link">Войти</a>
+      </p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
