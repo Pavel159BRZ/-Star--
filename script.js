@@ -1,12 +1,9 @@
 /* ============================================================
-   КОНСТАНТЫ И ССЫЛКИ НА DOM-ЭЛЕМЕНТЫ
+   ЛОГИКА АВТОРИЗАЦИИ (index.html)
    ============================================================ */
 
 // Ключ, под которым массив пользователей хранится в LocalStorage
 const USERS_KEY = 'cosmo_users';
-
-// Страница, куда перенаправляем после успешной авторизации
-const MAP_PAGE = 'map.html';
 
 // --- Форма входа ---
 const loginForm = document.getElementById('loginForm');
@@ -25,7 +22,7 @@ const regPassword = document.getElementById('regPassword');
 const regPasswordRepeat = document.getElementById('regPasswordRepeat');
 const registerError = document.getElementById('registerError');
 
-// --- Ссылки переключения между формами ---
+// --- Ссылки переключения ---
 const toRegisterLink = document.getElementById('toRegister');
 const toLoginLink = document.getElementById('toLogin');
 
@@ -34,11 +31,6 @@ const toLoginLink = document.getElementById('toLogin');
    РАБОТА С LOCALSTORAGE
    ============================================================ */
 
-/**
- * Читает массив пользователей из LocalStorage.
- * Если данных нет или они повреждены — возвращает пустой массив.
- * @returns {Array<Object>}
- */
 function getUsers() {
   const raw = localStorage.getItem(USERS_KEY);
   if (!raw) return [];
@@ -52,19 +44,10 @@ function getUsers() {
   }
 }
 
-/**
- * Сохраняет массив пользователей в LocalStorage.
- * @param {Array<Object>} users
- */
 function saveUsers(users) {
   localStorage.setItem(USERS_KEY, JSON.stringify(users));
 }
 
-/**
- * Ищет пользователя по нику (без учёта регистра).
- * @param {string} nick
- * @returns {Object|undefined}
- */
 function findUserByNick(nick) {
   const target = nick.trim().toLowerCase();
   return getUsers().find(user => user.nick.toLowerCase() === target);
@@ -75,28 +58,17 @@ function findUserByNick(nick) {
    ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
    ============================================================ */
 
-/**
- * Показывает текст ошибки в указанном элементе.
- */
 function showError(el, message) {
   el.textContent = message;
   el.classList.remove('hidden');
 }
 
-/**
- * Скрывает сообщение об ошибке.
- */
 function clearError(el) {
   el.textContent = '';
   el.classList.add('hidden');
 }
 
-/**
- * Плавно переключает отображение между формами.
- * @param {'login'|'register'} mode
- */
 function switchForm(mode) {
-  // Сбрасываем ошибки при каждом переключении
   clearError(loginError);
   clearError(registerError);
 
@@ -110,12 +82,51 @@ function switchForm(mode) {
 }
 
 /**
- * Сохраняет текущего пользователя и перенаправляет на карту миссий.
- * @param {Object} user
+ * Редирект в главное меню после успешной авторизации.
+ * Строго на файл main_menu.html.
  */
-function redirectToMap(user) {
+function redirectToMainMenu(user) {
   localStorage.setItem('cosmo_current_user', JSON.stringify(user));
-  window.location.href = MAP_PAGE;
+  window.location.href = 'main_menu.html';
+}
+
+
+/* ============================================================
+   ФОНОВАЯ МУЗЫКА — ЗАПУСК ПЕРЕД РЕДИРЕКТОМ
+   ============================================================ */
+
+/**
+ * Создаёт объект Audio с фоновой музыкой, запускает воспроизведение
+ * и сохраняет флаг в LocalStorage, чтобы внутренние страницы знали,
+ * что музыка должна играть.
+ */
+function startBackgroundMusic() {
+  try {
+    // Создаём аудио-объект
+    const audio = new Audio('sounds/background_music.mp3');
+    audio.loop = true;       // зацикливаем
+    audio.volume = 0.35;     // комфортная громкость 35%
+
+    // Пытаемся воспроизвести сразу — браузер может разрешить,
+    // т.к. запуск идёт по действию пользователя (submit формы)
+    const playPromise = audio.play();
+
+    if (playPromise !== undefined) {
+      playPromise.catch((err) => {
+        // Если браузер заблокировал — не критично,
+        // на следующей странице main.js попробует снова
+        console.warn('Автовоспроизведение музыки заблокировано:', err);
+      });
+    }
+
+    // Флаг для внутренних страниц
+    localStorage.setItem('bgMusicPlaying', 'true');
+
+    // Сохраняем сам объект в window для отладки
+    window.__bgAudio = audio;
+  } catch (e) {
+    console.warn('Не удалось запустить фоновую музыку:', e);
+  }
 }
 
 
@@ -123,13 +134,11 @@ function redirectToMap(user) {
    ОБРАБОТЧИКИ СОБЫТИЙ
    ============================================================ */
 
-// Переключение на форму регистрации
 toRegisterLink.addEventListener('click', (e) => {
   e.preventDefault();
   switchForm('register');
 });
 
-// Переключение на форму входа
 toLoginLink.addEventListener('click', (e) => {
   e.preventDefault();
   switchForm('login');
@@ -143,56 +152,54 @@ registerFormEl.addEventListener('submit', (e) => {
   e.preventDefault();
   clearError(registerError);
 
-  // Считываем значения и убираем лишние пробелы
   const name = regName.value.trim();
   const surname = regSurname.value.trim();
   const nick = regNick.value.trim();
   const password = regPassword.value;
   const passwordRepeat = regPasswordRepeat.value;
 
-  // --- Проверка 1: все ли поля заполнены ---
+  // Проверка 1: все поля заполнены
   if (!name || !surname || !nick || !password || !passwordRepeat) {
     showError(registerError, 'Пожалуйста, заполните все поля.');
     return;
   }
 
-  // --- Проверка 2: минимальная длина пароля ---
+  // Проверка 2: минимальная длина пароля
   if (password.length < 4) {
     showError(registerError, 'Пароль должен содержать минимум 4 символа.');
     return;
   }
 
-  // --- Проверка 3: совпадают ли пароль и его повтор ---
-  // Это ключевая проверка, требуемая в задании.
+  // Проверка 3: пароли должны совпадать
   if (password !== passwordRepeat) {
     showError(registerError, 'Пароли не совпадают!');
     return;
   }
 
-  // --- Проверка 4: уникальность ника ---
-  // Если пользователь с таким ником уже есть в LocalStorage — ошибка.
+  // Проверка 4: уникальность ника
   if (findUserByNick(nick)) {
     showError(registerError, 'Этот ник уже используется!');
     return;
   }
 
-  // --- Все проверки пройдены: создаём нового пользователя ---
+  // Создаём нового пользователя с базовыми игровыми параметрами
   const newUser = {
     name,
     surname,
     nick,
     password,
-    level: 1,   // базовый игровой уровень
-    exp: 0      // базовый опыт
+    level: 1,
+    exp: 0
   };
 
-  // Добавляем в общий список и сохраняем
   const users = getUsers();
   users.push(newUser);
   saveUsers(users);
 
-  // Автоматически авторизуем и отправляем на карту миссий
-  redirectToMap(newUser);
+  // Запускаем фоновую музыку перед редиректом
+  startBackgroundMusic();
+
+  redirectToMainMenu(newUser);
 });
 
 
@@ -206,21 +213,52 @@ loginFormEl.addEventListener('submit', (e) => {
   const nick = loginNick.value.trim();
   const password = loginPassword.value;
 
-  // Проверка на заполненность
   if (!nick || !password) {
     showError(loginError, 'Введите ник и пароль.');
     return;
   }
 
-  // Ищем пользователя по нику
   const user = findUserByNick(nick);
 
-  // Проверяем: найден ли пользователь и совпадает ли пароль
   if (!user || user.password !== password) {
     showError(loginError, 'Неверный ник или пароль.');
     return;
   }
 
-  // Успешный вход — перенаправление на карту миссий
-  redirectToMap(user);
+  // Запускаем фоновую музыку перед редиректом
+  startBackgroundMusic();
+
+  redirectToMainMenu(user);
+});
+
+
+/* ============================================================
+   ПОКАЗ / СКРЫТИЕ ПАРОЛЯ (иконки-глаза)
+   ============================================================ */
+
+// Пути к картинкам иконок
+const EYE_OPEN_SRC = 'images/registration_page/eye.png';
+const EYE_CLOSED_SRC = 'images/registration_page/closed_eye.png';
+
+// Находим все иконки-переключатели на странице
+const passwordToggles = document.querySelectorAll('.toggle-password');
+
+passwordToggles.forEach((toggle) => {
+  toggle.addEventListener('click', () => {
+    // Определяем, к какому полю привязана иконка
+    const targetId = toggle.dataset.target;
+    const input = document.getElementById(targetId);
+    if (!input) return;
+
+    // Переключаем тип поля и подменяем картинку
+    if (input.type === 'password') {
+      input.type = 'text';
+      toggle.src = EYE_OPEN_SRC;
+      toggle.alt = 'Скрыть пароль';
+    } else {
+      input.type = 'password';
+      toggle.src = EYE_CLOSED_SRC;
+      toggle.alt = 'Показать пароль';
+    }
+  });
 });

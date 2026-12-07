@@ -8,14 +8,9 @@
 </head>
 <body>
 
-  <!-- ============================================================
-       КОНТЕЙНЕР АВТОРИЗАЦИИ
-       Отображается сразу при загрузке страницы.
-       Внутри — две формы: вход (видима) и регистрация (скрыта).
-       ============================================================ -->
   <main class="auth-screen">
 
-    <!-- ---------- ФОРМА ВХОДА (открыта по умолчанию) ---------- -->
+    <!-- ---------- ФОРМА ВХОДА ---------- -->
     <section id="loginForm" class="auth-card">
       <h1 class="auth-title">Вход</h1>
 
@@ -29,12 +24,15 @@
 
         <div class="input-group">
           <label for="loginPassword">Пароль</label>
-          <input type="password" id="loginPassword" name="password"
-                 placeholder="Введите пароль"
-                 autocomplete="current-password" required>
+          <div class="password-wrapper">
+            <input type="password" id="loginPassword" name="password"
+                   placeholder="Введите пароль"
+                   autocomplete="current-password" required>
+            <img src="images/registration_page/closed_eye.png" alt="Показать пароль"
+                 class="toggle-password" data-target="loginPassword">
+          </div>
         </div>
 
-        <!-- Сообщение об ошибке (скрыто по умолчанию) -->
         <p id="loginError" class="form-error hidden"></p>
 
         <button type="submit" class="btn-submit">Войти</button>
@@ -46,7 +44,7 @@
       </p>
     </section>
 
-    <!-- ---------- ФОРМА РЕГИСТРАЦИИ (скрыта по умолчанию) ---------- -->
+    <!-- ---------- ФОРМА РЕГИСТРАЦИИ ---------- -->
     <section id="registerForm" class="auth-card hidden">
       <h1 class="auth-title">Регистрация</h1>
 
@@ -72,19 +70,26 @@
 
         <div class="input-group">
           <label for="regPassword">Пароль</label>
-          <input type="password" id="regPassword" name="password"
-                 placeholder="Придумайте пароль"
-                 autocomplete="new-password" required>
+          <div class="password-wrapper">
+            <input type="password" id="regPassword" name="password"
+                   placeholder="Придумайте пароль"
+                   autocomplete="new-password" required>
+            <img src="images/registration_page/closed_eye.png" alt="Показать пароль"
+                 class="toggle-password" data-target="regPassword">
+          </div>
         </div>
 
         <div class="input-group">
           <label for="regPasswordRepeat">Повторите пароль</label>
-          <input type="password" id="regPasswordRepeat" name="passwordRepeat"
-                 placeholder="Повторите пароль"
-                 autocomplete="new-password" required>
+          <div class="password-wrapper">
+            <input type="password" id="regPasswordRepeat" name="passwordRepeat"
+                   placeholder="Повторите пароль"
+                   autocomplete="new-password" required>
+            <img src="images/registration_page/closed_eye.png" alt="Показать пароль"
+                 class="toggle-password" data-target="regPasswordRepeat">
+          </div>
         </div>
 
-        <!-- Сообщение об ошибке (скрыто по умолчанию) -->
         <p id="registerError" class="form-error hidden"></p>
 
         <button type="submit" class="btn-submit">Зарегистрироваться</button>
