@@ -12,8 +12,7 @@
   const LS_CURRENT_USER = 'cosmo_current_user';
   const LS_USERS = 'cosmo_users';
 
-  const TOP_LIMIT = 7;   // максимум строк в каждой таблице
-
+  const TOP_LIMIT = 7;
   const DEFAULT_AVATAR = '../../images/logbook/avatar/ava_1.jpg';
 
   /* ============================================================
@@ -33,36 +32,43 @@
     return readJSON(LS_CURRENT_USER, null) || {};
   }
 
-  function getUsers() {
-    const arr = readJSON(LS_USERS, []);
-    return Array.isArray(arr) ? arr : [];
+  /**
+   * Читает ВЕСЬ массив зарегистрированных пользователей.
+   * Основной ключ — cosmo_users. Фолбэк — старый users.
+   * Если оба пусты, но есть currentUser — он добавляется.
+   */
+  function getAllUsers() {
+    let arr = readJSON(LS_USERS, []);
+    if (!Array.isArray(arr)) arr = [];
+
+    if (!arr.length) {
+      const legacy = readJSON('users', []);
+      if (Array.isArray(legacy) && legacy.length) {
+        arr = legacy;
+        try {
+          localStorage.setItem(LS_USERS, JSON.stringify(arr));
+        } catch (e) { /* ignore */ }
+      }
+    }
+
+    const current = getCurrentUser();
+    if (current && current.nick && !arr.some((u) => u.nick === current.nick)) {
+      arr = arr.concat([current]);
+    }
+
+    return arr;
   }
 
-  /**
-   * Собирает список участников ТОЛЬКО из реальных пользователей:
-   *   - массив cosmo_users (все зарегистрированные)
-   *   - текущий пользователь cosmo_current_user (даже если его нет
-   *     в массиве — например, устаревшие данные)
-   *
-   * scoreKey: 'exp' или 'fuelScore'.
-   */
   function buildParticipants(scoreKey) {
     const currentUser = getCurrentUser();
     const currentNick = currentUser.nick || null;
 
-    const users = getUsers();
+    const allUsers = getAllUsers();
 
-    // Уникальные пользователи по нику
     const nickMap = new Map();
-
-    users.forEach((u) => {
+    allUsers.forEach((u) => {
       if (u && u.nick) nickMap.set(u.nick, u);
     });
-
-    // Гарантируем наличие текущего пользователя в списке
-    if (currentNick && !nickMap.has(currentNick)) {
-      nickMap.set(currentNick, currentUser);
-    }
 
     const list = [];
 
@@ -79,16 +85,10 @@
       });
     });
 
-    // Сортировка по убыванию очков
     list.sort((a, b) => b.score - a.score);
-
     return list.slice(0, TOP_LIMIT);
   }
 
-  /**
-   * Отрисовывает таблицу лидеров.
-   * Если участников нет — выводит «Пока нет участников».
-   */
   function renderLeaderboard(container, participants, suffix) {
     if (!container) return;
     container.innerHTML = '';
@@ -107,7 +107,6 @@
       const row = document.createElement('div');
       row.className = 'lb-row' + (p.isMe ? ' is-me' : '');
 
-      /* --- Левая часть: место + аватар + ник --- */
       const left = document.createElement('div');
       left.className = 'lb-left';
 
@@ -134,7 +133,6 @@
       }
       left.appendChild(nickEl);
 
-      /* --- Правая часть: очки --- */
       const scoreEl = document.createElement('span');
       scoreEl.className = 'lb-score';
       scoreEl.textContent = p.score.toLocaleString('ru-RU') + suffix;
@@ -153,11 +151,17 @@
     const learningContainer = document.getElementById('learningLeaderboard');
     const fuelContainer = document.getElementById('fuelLeaderboard');
 
-    const learningParticipants = buildParticipants('exp');
-    const fuelParticipants = buildParticipants('fuelScore');
+    renderLeaderboard(
+      learningContainer,
+      buildParticipants('exp'),
+      ' EXP'
+    );
 
-    renderLeaderboard(learningContainer, learningParticipants, ' EXP');
-    renderLeaderboard(fuelContainer, fuelParticipants, ' Топлива');
+    renderLeaderboard(
+      fuelContainer,
+      buildParticipants('fuelScore'),
+      ' Топлива'
+    );
   }
 
   if (document.readyState === 'loading') {

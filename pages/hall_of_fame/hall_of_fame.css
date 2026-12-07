@@ -30,7 +30,7 @@ body {
 }
 
 /* ============================================================
-   ВЕРХНЯЯ ПАНЕЛЬ — как в learning/logbook
+   ВЕРХНЯЯ ПАНЕЛЬ
    ============================================================ */
 header,
 .hof-header {
@@ -176,7 +176,6 @@ header,
   border-radius: 3px;
 }
 
-/* ===== Карточка игрока ===== */
 .lb-row {
   display: flex;
   align-items: center;
@@ -197,7 +196,6 @@ header,
   box-shadow: 0 0 16px rgba(200, 150, 255, 0.6);
 }
 
-/* Текущий пользователь — яркая рамка */
 .lb-row.is-me {
   border-color: #ffffff;
   box-shadow:
@@ -206,7 +204,6 @@ header,
   background: linear-gradient(145deg, rgba(180, 120, 255, 0.6), rgba(120, 60, 220, 0.5));
 }
 
-/* Левая часть строки */
 .lb-left {
   display: flex;
   align-items: center;
@@ -215,7 +212,6 @@ header,
   flex: 1 1 auto;
 }
 
-/* Значок места */
 .lb-rank {
   display: flex;
   align-items: center;
@@ -251,7 +247,6 @@ header,
   box-shadow: 0 0 10px rgba(217, 145, 91, 0.7);
 }
 
-/* Аватар */
 .lb-avatar {
   width: 38px;
   height: 38px;
@@ -262,7 +257,6 @@ header,
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* Ник */
 .lb-nick {
   color: #ffffff;
   font-weight: 700;
@@ -280,7 +274,6 @@ header,
   margin-left: 4px;
 }
 
-/* Очки справа */
 .lb-score {
   flex-shrink: 0;
   color: #ffffff;
