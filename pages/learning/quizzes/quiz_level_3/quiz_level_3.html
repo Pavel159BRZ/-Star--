@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квиз Уровня 3 — Орбитальная станция «Мир» — Космическая одиссея</title>
+
+  <link rel="stylesheet" href="../../../../style.css">
+  <link rel="stylesheet" href="../quiz_common.css">
+</head>
+<body>
+
+  <main class="quiz-panel" aria-label="Квиз уровня 3">
+
+    <h1 class="quiz-title">Квиз Уровня 3 · Орбитальная станция «Мир»</h1>
+
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="quizProgressFill"></div>
+    </div>
+    <p class="quiz-progress-text" id="quizProgressText">Задание 1 из 5</p>
+
+    <!-- ЗАДАНИЕ 1 -->
+    <section class="quiz-step" id="step-1">
+      <h2 class="step-title">Задание 1: Что такое невесомость на МКС с точки зрения физики?</h2>
+
+      <div class="choice-list" data-step="1">
+        <button type="button" class="choice-btn" data-choice="a">А) Отсутствие гравитации</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) Свободное падение станции вокруг Земли</button>
+        <button type="button" class="choice-btn" data-choice="c">В) Магнитное поле Земли</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) Вакуум внутри станции</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-1"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="1" disabled>Проверить</button>
+    </section>
+
+    <!-- ЗАДАНИЕ 2 -->
+    <section class="quiz-step hidden" id="step-2">
+      <h2 class="step-title">Задание 2: Сколько часов в день тренируются космонавты, чтобы не потерять форму?</h2>
+
+      <div class="choice-list" data-step="2">
+        <button type="button" class="choice-btn" data-choice="a">А) 30 минут</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) 1 час</button>
+        <button type="button" class="choice-btn" data-choice="c">В) 2 часа</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) 4 часа</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-2"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="2" disabled>Проверить</button>
+    </section>
+
+    <!-- ЗАДАНИЕ 3 -->
+    <section class="quiz-step hidden" id="step-3">
+      <h2 class="step-title">Задание 3: Что случилось со скафандром Леонова при выходе в открытый космос?</h2>
+
+      <div class="choice-list" data-step="3">
+        <button type="button" class="choice-btn" data-choice="a">А) Порвался трос</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) Отказала система связи</button>
+        <button type="button" class="choice-btn" data-choice="c">В) Скафандр раздулся и не давал вернуться в шлюз</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) Закончился кислород</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-3"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="3" disabled>Проверить</button>
+    </section>
+
+    <!-- ЗАДАНИЕ 4 — ХРОНОЛОГИЯ -->
+    <section class="quiz-step hidden" id="step-4">
+      <h2 class="step-title">Задание 4: Расставь события подвига Леонова в правильном порядке</h2>
+      <p class="step-hint">От начала к концу. Перетаскивай блоки или используй стрелки ↑ ↓ на мобильных.</p>
+
+      <div class="sort-list" id="sortList">
+
+        <div class="sort-item" draggable="true" data-order="0">
+          <span class="sort-handle">☰</span>
+          <span class="sort-text">Выход в открытый космос</span>
+          <div class="sort-arrows">
+            <button type="button" class="sort-arrow" data-dir="up" aria-label="Выше">↑</button>
+            <button type="button" class="sort-arrow" data-dir="down" aria-label="Ниже">↓</button>
+          </div>
+        </div>
+
+        <div class="sort-item" draggable="true" data-order="1">
+          <span class="sort-handle">☰</span>
+          <span class="sort-text">Скафандр раздулся</span>
+          <div class="sort-arrows">
+            <button type="button" class="sort-arrow" data-dir="up" aria-label="Выше">↑</button>
+            <button type="button" class="sort-arrow" data-dir="down" aria-label="Ниже">↓</button>
+          </div>
+        </div>
+
+        <div class="sort-item" draggable="true" data-order="2">
+          <span class="sort-handle">☰</span>
+          <span class="sort-text">Стравил давление</span>
+          <div class="sort-arrows">
+            <button type="button" class="sort-arrow" data-dir="up" aria-label="Выше">↑</button>
+            <button type="button" class="sort-arrow" data-dir="down" aria-label="Ниже">↓</button>
+          </div>
+        </div>
+
+        <div class="sort-item" draggable="true" data-order="3">
+          <span class="sort-handle">☰</span>
+          <span class="sort-text">Вернулся в шлюз</span>
+          <div class="sort-arrows">
+            <button type="button" class="sort-arrow" data-dir="up" aria-label="Выше">↑</button>
+            <button type="button" class="sort-arrow" data-dir="down" aria-label="Ниже">↓</button>
+          </div>
+        </div>
+
+        <div class="sort-item" draggable="true" data-order="4">
+          <span class="sort-handle">☰</span>
+          <span class="sort-text">Ручная посадка в тайге</span>
+          <div class="sort-arrows">
+            <button type="button" class="sort-arrow" data-dir="up" aria-label="Выше">↑</button>
+            <button type="button" class="sort-arrow" data-dir="down" aria-label="Ниже">↓</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="step-feedback" id="feedback-4"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="4" disabled>Проверить</button>
+    </section>
+
+    <!-- ЗАДАНИЕ 5 -->
+    <section class="quiz-step hidden" id="step-5">
+      <h2 class="step-title">Задание 5: Почему на МКС нельзя есть крошащуюся еду?</h2>
+
+      <div class="choice-list" data-step="5">
+        <button type="button" class="choice-btn" data-choice="a">А) Она невкусная</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) Крошки разлетаются и засоряют приборы</button>
+        <button type="button" class="choice-btn" data-choice="c">В) Она слишком тяжёлая</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) Её запрещает Роскосмос</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-5"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="5" disabled>Проверить</button>
+    </section>
+
+    <!-- Конец -->
+    <section class="quiz-step hidden" id="step-final">
+      <div class="quiz-result">
+        <h2 class="result-title">Орбитальная станция «Мир» покорена!</h2>
+        <p class="result-subtitle">Ты отлично справился с космическим бытом и историей!</p>
+        <p class="result-score">
+          Правильных ответов: <span id="resultCorrect">0</span> из 5
+        </p>
+        <p class="result-exp">Начислено <strong>+100 EXP</strong></p>
+        <a href="../../learning.html" class="btn-back">← Вернуться к уровням</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../../../../main.js"></script>
+  <script src="quiz_3.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квиз Уровня 5 — Открытый космос — Космическая одиссея</title>
+
+  <link rel="stylesheet" href="../../../../style.css">
+  <link rel="stylesheet" href="../quiz_common.css">
+</head>
+<body>
+
+  <main class="quiz-panel" aria-label="Квиз уровня 5">
+
+    <h1 class="quiz-title">Квиз Уровня 5 · Открытый космос</h1>
+
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="quizProgressFill"></div>
+    </div>
+    <p class="quiz-progress-text" id="quizProgressText">Задание 1 из 5</p>
+
+    <!-- ЗАДАНИЕ 1 -->
+    <section class="quiz-step" id="step-1">
+      <h2 class="step-title">Задание 1: Что такое зона обитаемости?</h2>
+
+      <div class="choice-list" data-step="1">
+        <button type="button" class="choice-btn" data-choice="a">А) Область, где вода может быть жидкой</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) Место, где живут инопланетяне</button>
+        <button type="button" class="choice-btn" data-choice="c">В) Пояс астероидов между Марсом и Юпитером</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) Зона, где нет радиации</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-1"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="1" disabled>Проверить</button>
+    </section>
+
+    <!-- ЗАДАНИЕ 2 -->
+    <section class="quiz-step hidden" id="step-2">
+      <h2 class="step-title">Задание 2: Какой метод поиска экзопланет основан на падении яркости звезды при прохождении планеты перед ней?</h2>
+
+      <div class="choice-list" data-step="2">
+        <button type="button" class="choice-btn" data-choice="a">А) Радиальных скоростей</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) Транзитный</button>
+        <button type="button" class="choice-btn" data-choice="c">В) Гравитационного линзирования</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) Прямого наблюдения</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-2"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="2" disabled>Проверить</button>
+    </section>
+
+    <!-- ЗАДАНИЕ 3 -->
+    <section class="quiz-step hidden" id="step-3">
+      <h2 class="step-title">Задание 3: Сколько световых лет до ближайшей к нам звёздной системы Проксима Центавра?</h2>
+
+      <div class="choice-list" data-step="3">
+        <button type="button" class="choice-btn" data-choice="a">А) 1,5 световых года</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) 4,2 световых года</button>
+        <button type="button" class="choice-btn" data-choice="c">В) 10 световых лет</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) 100 световых лет</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-3"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="3" disabled>Проверить</button>
+    </section>
+
+    <!-- ЗАДАНИЕ 4 -->
+    <section class="quiz-step hidden" id="step-4">
+      <h2 class="step-title">Задание 4: Какой проект предполагает разгон миниатюрных зондов с помощью лазера до 20% скорости света?</h2>
+
+      <div class="choice-list" data-step="4">
+        <button type="button" class="choice-btn" data-choice="a">А) «Орион»</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) Solar Sail</button>
+        <button type="button" class="choice-btn" data-choice="c">В) Breakthrough Starshot</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) «Аполлон»</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-4"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="4" disabled>Проверить</button>
+    </section>
+
+    <!-- ЗАДАНИЕ 5 -->
+    <section class="quiz-step hidden" id="step-5">
+      <h2 class="step-title">Задание 5: Что такое эффект обзора?</h2>
+
+      <div class="choice-list" data-step="5">
+        <button type="button" class="choice-btn" data-choice="a">А) Оптическая иллюзия в космосе</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) Изменение сознания космонавта при виде Земли из космоса</button>
+        <button type="button" class="choice-btn" data-choice="c">В) Способ фотографирования планет</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) Название телескопа на МКС</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-5"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="5" disabled>Проверить</button>
+    </section>
+
+    <!-- КОНЕЦ -->
+    <section class="quiz-step hidden" id="step-final">
+      <div class="quiz-result">
+        <h2 class="result-title">Великолепно, Кадет!</h2>
+        <p class="result-subtitle">
+          Все 5 уровней теоретической подготовки успешно пройдены.
+          Ты постиг философию космоса и готов к главному испытанию.
+        </p>
+        <p class="result-subtitle result-subtitle--highlight">
+          Впереди тебя ждёт ФИНАЛЬНЫЙ ЭКЗАМЕН!
+        </p>
+        <p class="result-score">
+          Правильных ответов: <span id="resultCorrect">0</span> из 5
+        </p>
+        <p class="result-exp">Начислено <strong>+100 EXP</strong></p>
+        <a href="../../learning.html" class="btn-back">← Вернуться к уровням</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../../../../main.js"></script>
+  <script src="quiz_5.js"></script>
+</body>
+</html>

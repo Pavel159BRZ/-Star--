@@ -1,0 +1,389 @@
+/* ============================================================
+   episode.css — общий стиль всех страниц эпизодов
+   Файл: pages/learning/episodes/episode.css
+   ============================================================ */
+
+/* ===== Базовый сброс ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Body: фон + прокрутка ===== */
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100%;
+
+  background-image: url("../../../images/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  color: #f0e6ff;
+}
+
+/* ============================================================
+   ГЛАВНАЯ ПАНЕЛЬ ЭПИЗОДА
+   ============================================================ */
+.episode-panel {
+  margin: 40px;
+  width: calc(100% - 80px);
+
+  height: auto;
+  min-height: calc(100vh - 80px);
+
+  padding: 45px 50px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+
+  background: rgba(30, 10, 60, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(180, 120, 255, 0.75);
+  border-radius: 24px;
+
+  box-shadow:
+    0 0 25px rgba(160, 90, 255, 0.55),
+    inset 0 0 40px rgba(120, 60, 220, 0.25);
+}
+
+/* ===== Главный заголовок — крупнее ===== */
+h1,
+.episode-title {
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: clamp(22px, 2.5vw, 38px) !important;
+  line-height: 1.25;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================================
+   АУДИОПЛЕЕР
+   ============================================================ */
+.audio-player {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 12px 16px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(200, 160, 255, 0.55);
+  border-radius: 16px;
+
+  box-shadow:
+    0 0 14px rgba(170, 110, 255, 0.45),
+    inset 0 0 14px rgba(150, 90, 255, 0.2);
+}
+
+#play-pause-btn {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(145deg, #9D58FF, #7C45C9);
+  border: 2px solid #e0c4ff;
+  cursor: pointer;
+
+  box-shadow:
+    0 0 14px rgba(200, 150, 255, 0.85),
+    inset 0 0 14px rgba(255, 255, 255, 0.15);
+
+  transition: all 0.25s ease;
+}
+
+#play-pause-btn:hover,
+#play-pause-btn:focus-visible {
+  border-color: #ffffff;
+  box-shadow:
+    0 0 22px rgba(220, 180, 255, 1),
+    0 0 40px rgba(170, 110, 255, 0.8);
+  outline: none;
+}
+
+#play-pause-btn img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: brightness(0) invert(1);
+}
+
+.audio-controls {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#audio-progress {
+  flex: 1;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  outline: none;
+  cursor: pointer;
+}
+
+#audio-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #9D58FF;
+  border: 2px solid #e0c4ff;
+  box-shadow: 0 0 10px rgba(200, 150, 255, 0.9);
+  cursor: pointer;
+}
+
+#audio-progress::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #9D58FF;
+  border: 2px solid #e0c4ff;
+  box-shadow: 0 0 10px rgba(200, 150, 255, 0.9);
+  cursor: pointer;
+}
+
+#audio-progress::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+#audio-progress::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.audio-time {
+  flex-shrink: 0;
+  font-size: clamp(0.75rem, 1.4vw, 0.95rem);
+  color: #e0d4ff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   ДВУХКОЛОНОЧНЫЙ БЛОК: ТЕКСТ + ИЛЛЮСТРАЦИЯ
+   ============================================================ */
+.episode-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  margin-top: 25px;
+}
+
+/* Текстовая колонка — на всю ширину своей ячейки, без ограничений */
+.episode-text,
+.episode-text p {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+.episode-text {
+  color: #f0e6ff;
+  font-size: clamp(16px, 1.3vw, 25px) !important;
+  line-height: 1.65;
+}
+
+.episode-text p {
+  margin-bottom: 18px;
+}
+
+.episode-text p:last-child {
+  margin-bottom: 0;
+}
+
+.episode-text h2,
+.episode-text h3 {
+  color: #ffffff;
+  margin: 1.2em 0 0.6em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================================
+   КАРТОЧКА С ИЛЛЮСТРАЦИЕЙ — плотно облегает картинку
+   ============================================================ */
+.episode-media {
+  position: sticky;
+  top: 15vh;
+
+  width: fit-content;
+  max-width: 100%;
+  justify-self: center;
+
+  padding: 14px;
+  border-radius: 16px;
+
+  background: rgba(20, 8, 45, 0.55);
+  border: 2px solid rgba(180, 120, 255, 0.55);
+
+  box-shadow:
+    0 0 18px rgba(160, 90, 255, 0.45),
+    inset 0 0 20px rgba(120, 60, 220, 0.2);
+
+  min-width: 0;
+}
+
+.episode-media img {
+  width: 100%;
+  height: auto;
+  max-height: 65vh;
+  object-fit: cover;
+  display: block;
+
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.episode-media-caption {
+  margin-top: 12px;
+  color: #b8d4ff;
+  font-size: clamp(0.75rem, 1.3vw, 0.9rem);
+  line-height: 1.4;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================================
+   НИЖНИЕ КНОПКИ НАВИГАЦИИ
+   ============================================================ */
+.episode-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: clamp(10px, 1.6vw, 14px) clamp(18px, 3vw, 28px);
+
+  text-decoration: none;
+  color: #ffffff;
+
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(155, 95, 255, 0.65), rgba(95, 45, 190, 0.55));
+  border: 2px solid #e0c4ff;
+
+  box-shadow:
+    0 0 18px rgba(200, 150, 255, 0.75),
+    inset 0 0 20px rgba(190, 130, 255, 0.35);
+
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nav-btn:hover,
+.nav-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: #ffffff;
+  box-shadow:
+    0 0 26px rgba(220, 180, 255, 1),
+    0 0 50px rgba(170, 110, 255, 0.8),
+    inset 0 0 26px rgba(200, 150, 255, 0.5);
+  outline: none;
+}
+
+/* ============================================================
+   АДАПТИВНОСТЬ
+   ============================================================ */
+
+/* Планшеты и узкие ноутбуки: одна колонка */
+@media (max-width: 850px) {
+  .episode-body {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .episode-media {
+    position: static;
+    top: auto;
+    width: auto;
+    max-width: 520px;
+    margin: 0 auto;
+    justify-self: stretch;
+  }
+
+  .episode-media img {
+    max-height: none;
+  }
+}
+
+/* Телефоны */
+@media (max-width: 600px) {
+  .episode-panel {
+    margin: 40px;
+    width: calc(100% - 80px);
+    padding: 25px;
+    border-radius: 18px;
+  }
+
+  .audio-player {
+    flex-wrap: wrap;
+  }
+
+  .audio-controls {
+    flex-basis: 100%;
+  }
+
+  .episode-nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #play-pause-btn,
+  .nav-btn {
+    transition: none;
+  }
+  .nav-btn:hover {
+    transform: none;
+  }
+}

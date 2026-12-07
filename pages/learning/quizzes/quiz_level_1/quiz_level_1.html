@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квиз Уровня 1 — Космодром «Заря» — Космическая одиссея</title>
+
+  <link rel="stylesheet" href="../../../../style.css">
+  <link rel="stylesheet" href="../quiz_common.css">
+</head>
+<body>
+
+  <main class="quiz-panel" aria-label="Квиз уровня 1">
+
+    <h1 class="quiz-title">Квиз Уровня 1 · Космодром «Заря»</h1>
+
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="quizProgressFill"></div>
+    </div>
+    <p class="quiz-progress-text" id="quizProgressText">Задание 1 из 5</p>
+
+    <!--ЗАДАНИЕ 1-->
+    <section class="quiz-step" id="step-1">
+      <h2 class="step-title">Задание 1: Совмести планету с её описанием</h2>
+      <p class="step-hint">Перетащи планету в нужное описание. На мобильных — тапни планету, затем тапни описание. Клик по планете внутри описания вернёт её обратно.</p>
+
+      <div class="match-layout">
+        <div class="match-planets" id="matchPlanets">
+          <div class="planet-chip" draggable="true" data-answer="mars">Марс</div>
+          <div class="planet-chip" draggable="true" data-answer="jupiter">Юпитер</div>
+          <div class="planet-chip" draggable="true" data-answer="venus">Венера</div>
+          <div class="planet-chip" draggable="true" data-answer="saturn">Сатурн</div>
+        </div>
+
+        <div class="match-descriptions">
+          <div class="drop-zone" data-correct="mars">
+            <span class="drop-text">Красная планета с двумя лунами — Фобос и Деймос</span>
+          </div>
+          <div class="drop-zone" data-correct="jupiter">
+            <span class="drop-text">Самая большая планета, газовый гигант, масса в 318 раз больше земной</span>
+          </div>
+          <div class="drop-zone" data-correct="venus">
+            <span class="drop-text">Самая горячая планета, +460 °C из-за парникового эффекта</span>
+          </div>
+          <div class="drop-zone" data-correct="saturn">
+            <span class="drop-text">Планета, знаменитая кольцами из льда и камня</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="step-feedback" id="feedback-1"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="1" disabled>Проверить</button>
+    </section>
+
+    <!--ЗАДАНИЕ 2-->
+    <section class="quiz-step hidden" id="step-2">
+      <h2 class="step-title">Задание 2: Что находится между Марсом и Юпитером?</h2>
+
+      <div class="choice-list" data-step="2">
+        <button type="button" class="choice-btn" data-choice="a">А) Пояс Койпера</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) Пояс астероидов</button>
+        <button type="button" class="choice-btn" data-choice="c">В) Облако Оорта</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) Кольца Сатурна</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-2"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="2" disabled>Проверить</button>
+    </section>
+
+    <!--ЗАДАНИЕ 3-->
+    <section class="quiz-step hidden" id="step-3">
+      <h2 class="step-title">Задание 3: Сколько витков вокруг Земли совершили Белка и Стрелка?</h2>
+
+      <div class="choice-list" data-step="3">
+        <button type="button" class="choice-btn" data-choice="a">А) 1 виток</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) 5 витков</button>
+        <button type="button" class="choice-btn" data-choice="c">В) 17 витков</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) 25 витков</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-3"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="3" disabled>Проверить</button>
+    </section>
+
+    <!--ЗАДАНИЕ 4-->
+    <section class="quiz-step hidden" id="step-4">
+      <h2 class="step-title">Задание 4: Кому был подарен один из щенков Стрелки?</h2>
+
+      <div class="choice-list" data-step="4">
+        <button type="button" class="choice-btn" data-choice="a">А) Никите Хрущёву</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) Жаклин Кеннеди</button>
+        <button type="button" class="choice-btn" data-choice="c">В) Фиделю Кастро</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) Юрию Гагарину</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-4"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="4" disabled>Проверить</button>
+    </section>
+
+    <!--ЗАДАНИЕ 5-->
+    <section class="quiz-step hidden" id="step-5">
+      <h2 class="step-title">Задание 5: Расставь слои атмосферы в правильном порядке</h2>
+      <p class="step-hint">От поверхности Земли к космосу. Перетаскивай блоки или используй стрелки ↑ ↓ на мобильных.</p>
+
+      <div class="sort-list" id="sortList">
+        <div class="sort-item" draggable="true" data-order="3">
+          <span class="sort-handle">☰</span>
+          <span class="sort-text">Термосфера</span>
+          <div class="sort-arrows">
+            <button type="button" class="sort-arrow" data-dir="up" aria-label="Выше">↑</button>
+            <button type="button" class="sort-arrow" data-dir="down" aria-label="Ниже">↓</button>
+          </div>
+        </div>
+        <div class="sort-item" draggable="true" data-order="1">
+          <span class="sort-handle">☰</span>
+          <span class="sort-text">Стратосфера</span>
+          <div class="sort-arrows">
+            <button type="button" class="sort-arrow" data-dir="up" aria-label="Выше">↑</button>
+            <button type="button" class="sort-arrow" data-dir="down" aria-label="Ниже">↓</button>
+          </div>
+        </div>
+        <div class="sort-item" draggable="true" data-order="4">
+          <span class="sort-handle">☰</span>
+          <span class="sort-text">Экзосфера</span>
+          <div class="sort-arrows">
+            <button type="button" class="sort-arrow" data-dir="up" aria-label="Выше">↑</button>
+            <button type="button" class="sort-arrow" data-dir="down" aria-label="Ниже">↓</button>
+          </div>
+        </div>
+        <div class="sort-item" draggable="true" data-order="0">
+          <span class="sort-handle">☰</span>
+          <span class="sort-text">Тропосфера</span>
+          <div class="sort-arrows">
+            <button type="button" class="sort-arrow" data-dir="up" aria-label="Выше">↑</button>
+            <button type="button" class="sort-arrow" data-dir="down" aria-label="Ниже">↓</button>
+          </div>
+        </div>
+        <div class="sort-item" draggable="true" data-order="2">
+          <span class="sort-handle">☰</span>
+          <span class="sort-text">Мезосфера</span>
+          <div class="sort-arrows">
+            <button type="button" class="sort-arrow" data-dir="up" aria-label="Выше">↑</button>
+            <button type="button" class="sort-arrow" data-dir="down" aria-label="Ниже">↓</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="step-feedback" id="feedback-5"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="5" disabled>Проверить</button>
+    </section>
+
+    <!--Конец-->
+    <section class="quiz-step hidden" id="step-final">
+      <div class="quiz-result">
+        <h2 class="result-title">Поздравляем, Кадет!</h2>
+        <p class="result-subtitle">Уровень 1 успешно пройден!</p>
+        <p class="result-score">
+          Правильных ответов: <span id="resultCorrect">0</span> из 5
+        </p>
+        <p class="result-exp">Начислено <strong>+100 EXP</strong></p>
+        <a href="../../learning.html" class="btn-back">← Вернуться к уровням</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../../../../main.js"></script>
+  <script src="quiz_1.js"></script>
+</body>
+</html>

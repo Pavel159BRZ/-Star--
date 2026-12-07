@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Финальный экзамен — Космическая одиссея</title>
+
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../quizzes/quiz_common.css">
+  <link rel="stylesheet" href="exam.css">
+</head>
+<body>
+
+  <main class="quiz-panel" aria-label="Финальный экзамен">
+
+    <!-- ===== Экран экзамена ===== -->
+    <div id="examScreen">
+
+      <h1 class="quiz-title">Финальный экзамен · Выход в открытый космос</h1>
+
+      <!-- Полоса прогресса -->
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quizProgressFill"></div>
+      </div>
+
+      <!-- Статус: слева вопрос, справа таймер -->
+      <div class="exam-status-row">
+        <span class="quiz-progress-text" id="examProgressText">Вопрос 1 из 20</span>
+
+        <span class="exam-timer" id="examTimer" aria-label="Осталось времени">
+          Осталось времени: <span id="timerValue">15:00</span>
+        </span>
+      </div>
+
+      <!-- Блок вопроса -->
+      <section class="quiz-step" id="step-1">
+        <h2 class="step-title" id="questionNumber">Вопрос 1</h2>
+        <p class="exam-question-text" id="questionText">
+          Текст вопроса подставляется скриптом.
+        </p>
+
+        <div class="choice-list" id="examAnswers"></div>
+
+        <button type="button" id="btnNext" class="btn-quiz-action hidden">
+          Далее →
+        </button>
+      </section>
+
+    </div>
+
+    <!-- ===== Экран результатов ===== -->
+    <div id="resultScreen" class="hidden">
+      <section class="quiz-step" id="step-final">
+        <div class="quiz-result">
+          <div class="result-icon" id="resultIcon">🏆</div>
+          <h2 class="result-title" id="resultTitle">Экзамен завершён</h2>
+          <p class="result-score" id="resultScore">
+            Вы успешно ответили на 0 из 20 вопросов!
+          </p>
+          <p class="result-status" id="resultStatus"></p>
+
+          <button type="button" id="btnRetry" class="btn-quiz-action hidden">
+            Попробовать снова
+          </button>
+
+          <a id="btnHallOfFame" href="../../hall_of_fame/hall_of_fame.html"
+             class="btn-back hidden">
+            Перейти в Зал славы →
+          </a>
+
+          <a href="../learning.html" class="btn-back">
+            ← Вернуться к уровням
+          </a>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../../../main.js"></script>
+  <script src="exam.js"></script>
+</body>
+</html>

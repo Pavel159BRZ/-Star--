@@ -1,0 +1,193 @@
+/* ============================================================
+   exam.css — специфичные стили Финального экзамена
+   Файл: pages/learning/final_exam/exam.css
+   ============================================================ */
+
+/* ============================================================
+   СТРОКА СТАТУСА: вопрос слева, таймер справа
+   ============================================================ */
+.exam-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+
+  margin-top: 16px;   /* отступ от полосы прогресса */
+}
+
+/* ============================================================
+   ТАЙМЕР
+   ============================================================ */
+.exam-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 16px;
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(200, 160, 255, 0.55);
+
+  color: #e0d4ff;
+  font-weight: 700;
+  font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+
+  box-shadow:
+    0 0 12px rgba(170, 110, 255, 0.45),
+    inset 0 0 12px rgba(150, 90, 255, 0.2);
+
+  transition: all 0.25s ease;
+}
+
+.exam-timer #timerValue {
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* Красная пульсация на последних 2 минутах */
+.exam-timer.critical {
+  background: rgba(220, 70, 80, 0.35);
+  border-color: #ff8a90;
+  color: #ffffff;
+  box-shadow:
+    0 0 18px rgba(255, 100, 120, 0.9),
+    inset 0 0 14px rgba(255, 120, 130, 0.35);
+  animation: timerPulse 1s ease-in-out infinite;
+}
+
+@keyframes timerPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 18px rgba(255, 100, 120, 0.9),
+      inset 0 0 14px rgba(255, 120, 130, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(255, 130, 150, 1),
+      inset 0 0 18px rgba(255, 140, 150, 0.5);
+  }
+}
+
+/* ============================================================
+   ТЕКСТ ВОПРОСА
+   ============================================================ */
+.exam-question-text {
+  font-size: clamp(16px, 1.3vw, 23px);
+  line-height: 1.55;
+  color: #f0e6ff;
+  margin-bottom: 10px;
+}
+
+/* ============================================================
+   КНОПКИ ОТВЕТОВ (создаются скриптом)
+   ============================================================ */
+#examAnswers .exam-answer-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+
+  padding: 14px 18px;
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(200, 160, 255, 0.55);
+  color: #ffffff;
+
+  font-size: clamp(16px, 1.3vw, 23px);
+  line-height: 1.4;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+#examAnswers .exam-answer-btn:hover,
+#examAnswers .exam-answer-btn:focus-visible {
+  background: rgba(200, 160, 255, 0.22);
+  border-color: #e0c4ff;
+  outline: none;
+}
+
+#examAnswers .exam-answer-btn.selected {
+  background: rgba(155, 95, 255, 0.55);
+  border-color: #e0c4ff;
+  box-shadow: 0 0 16px rgba(200, 150, 255, 0.8);
+}
+
+#examAnswers .exam-answer-btn:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+/* ============================================================
+   ИКОНКА РЕЗУЛЬТАТА
+   ============================================================ */
+.result-icon {
+  font-size: clamp(48px, 6vw, 80px);
+  line-height: 1;
+  margin-bottom: 5px;
+  filter: drop-shadow(0 0 18px rgba(200, 150, 255, 0.8));
+}
+
+/* ============================================================
+   СТАТУС РЕЗУЛЬТАТА
+   ============================================================ */
+.result-status {
+  font-size: clamp(16px, 1.4vw, 22px);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.result-status.passed {
+  color: #7dffb0;
+  text-shadow: 0 0 12px rgba(125, 255, 176, 0.6);
+}
+
+.result-status.failed {
+  color: #ff8a90;
+  text-shadow: 0 0 12px rgba(255, 138, 144, 0.55);
+}
+
+/* Кнопки в финальном блоке */
+#resultScreen .quiz-result .btn-back {
+  margin-top: 15px;
+}
+
+#resultScreen .quiz-result .btn-quiz-action {
+  margin-top: 25px;
+}
+
+/* ============================================================
+   АДАПТИВНОСТЬ
+   ============================================================ */
+@media (max-width: 600px) {
+  .exam-status-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .exam-timer {
+    justify-content: center;
+    align-self: flex-start;
+  }
+
+  #resultScreen .quiz-result .btn-back,
+  #resultScreen .quiz-result .btn-quiz-action {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exam-timer.critical {
+    animation: none;
+  }
+  #examAnswers .exam-answer-btn {
+    transition: none;
+  }
+}

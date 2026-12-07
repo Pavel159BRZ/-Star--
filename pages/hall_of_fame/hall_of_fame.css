@@ -1,0 +1,371 @@
+/* ============================================================
+   hall_of_fame.css — страница «Зал славы»
+   ============================================================ */
+
+/* ===== Базовый сброс ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { min-height: 100%; }
+
+body {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  min-height: 100vh;
+  width: 100%;
+
+  background-image: url("../../images/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  color: #f0e6ff;
+}
+
+/* ============================================================
+   ВЕРХНЯЯ ПАНЕЛЬ — как в learning/logbook
+   ============================================================ */
+header,
+.hof-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  width: 100% !important;
+  height: 60px !important;
+  padding: 10px 25px !important;
+  box-sizing: border-box !important;
+
+  margin: 0 !important;
+  border-radius: 0 !important;
+
+  background: linear-gradient(to bottom, #7C45C9, #9D58FF) !important;
+  border: none !important;
+  border-bottom: 2px solid rgba(190, 140, 255, 0.85) !important;
+
+  box-shadow:
+    0 4px 20px rgba(160, 90, 255, 0.55),
+    inset 0 0 25px rgba(120, 60, 220, 0.25) !important;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.back-btn:hover,
+.back-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.75);
+  outline: none;
+}
+
+.back-arrow {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  transform: rotate(180deg);
+  pointer-events: none;
+}
+
+.page-title {
+  flex: 1 1 auto;
+  text-align: center;
+  margin: 0;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: clamp(1.1rem, 2.6vw, 1.8rem);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+}
+
+.header-balancer {
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ============================================================
+   ДВЕ ПАНЕЛИ
+   ============================================================ */
+.hof-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+
+  margin: 40px;
+  width: calc(100% - 80px);
+  min-height: calc(100vh - 140px);
+  box-sizing: border-box;
+}
+
+.hof-panel {
+  display: flex;
+  flex-direction: column;
+
+  padding: 25px;
+  min-width: 0;
+
+  background: rgba(30, 10, 60, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(180, 120, 255, 0.75);
+  border-radius: 24px;
+
+  box-shadow:
+    0 0 25px rgba(160, 90, 255, 0.55),
+    inset 0 0 40px rgba(120, 60, 220, 0.25);
+
+  overflow: hidden;
+}
+
+.hof-title {
+  text-align: center;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  margin-bottom: 20px;
+}
+
+/* ============================================================
+   СПИСОК ЛИДЕРОВ
+   ============================================================ */
+.leaderboard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.leaderboard::-webkit-scrollbar { width: 6px; }
+.leaderboard::-webkit-scrollbar-track { background: transparent; }
+.leaderboard::-webkit-scrollbar-thumb {
+  background: rgba(200, 160, 255, 0.45);
+  border-radius: 3px;
+}
+
+/* ===== Карточка игрока ===== */
+.lb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 12px 20px;
+  border-radius: 16px;
+
+  background: linear-gradient(145deg, rgba(155, 95, 255, 0.45), rgba(95, 45, 190, 0.35));
+  border: 2px solid rgba(200, 160, 255, 0.5);
+
+  transition: all 0.25s ease;
+}
+
+.lb-row:hover {
+  border-color: #e0c4ff;
+  box-shadow: 0 0 16px rgba(200, 150, 255, 0.6);
+}
+
+/* Текущий пользователь — яркая рамка */
+.lb-row.is-me {
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 2px #9D58FF,
+    0 0 20px rgba(200, 150, 255, 0.9);
+  background: linear-gradient(145deg, rgba(180, 120, 255, 0.6), rgba(120, 60, 220, 0.5));
+}
+
+/* Левая часть строки */
+.lb-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* Значок места */
+.lb-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+
+  font-weight: 800;
+  font-size: 1rem;
+  color: #1a0a33;
+  background: rgba(200, 160, 255, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.lb-rank.rank-1 {
+  background: linear-gradient(145deg, #ffd76e, #f0a500);
+  border-color: #fff2c0;
+  box-shadow: 0 0 12px rgba(255, 215, 110, 0.9);
+}
+
+.lb-rank.rank-2 {
+  background: linear-gradient(145deg, #e0e0e0, #a0a0a0);
+  border-color: #ffffff;
+  box-shadow: 0 0 10px rgba(220, 220, 220, 0.7);
+}
+
+.lb-rank.rank-3 {
+  background: linear-gradient(145deg, #d9915b, #a05a2c);
+  border-color: #ffd9b8;
+  box-shadow: 0 0 10px rgba(217, 145, 91, 0.7);
+}
+
+/* Аватар */
+.lb-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e0c4ff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Ник */
+.lb-nick {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: clamp(0.85rem, 1.3vw, 1rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.lb-me-mark {
+  color: #ffd76e;
+  font-weight: 800;
+  font-size: 0.8em;
+  margin-left: 4px;
+}
+
+/* Очки справа */
+.lb-score {
+  flex-shrink: 0;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: clamp(0.85rem, 1.3vw, 1rem);
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================================
+   ПУСТАЯ ТАБЛИЦА
+   ============================================================ */
+.lb-empty {
+  text-align: center;
+  color: #c8b8e8;
+  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+  padding: 30px 10px;
+  margin: 0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================
+   ФИКС: СТРЕЛКА «НАЗАД» ВЛЕВО
+   ============================================================ */
+header a img,
+.hof-header a img,
+.back-btn img,
+.back-arrow {
+  transform: rotate(180deg) !important;
+  filter: brightness(0) invert(1) !important;
+  pointer-events: none !important;
+}
+
+/* ============================================================
+   АДАПТИВНОСТЬ
+   ============================================================ */
+@media (max-width: 950px) {
+  .hof-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 40px;
+    width: calc(100% - 80px);
+    min-height: 0;
+  }
+
+  .hof-panel {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 600px) {
+  header,
+  .hof-header {
+    padding: 10px 15px;
+    height: auto;
+    min-height: 56px;
+  }
+
+  .page-title {
+    white-space: normal;
+    font-size: clamp(0.95rem, 4vw, 1.4rem);
+  }
+
+  .hof-container {
+    margin: 40px;
+    width: calc(100% - 80px);
+  }
+
+  .hof-panel {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .lb-row {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .lb-avatar { width: 32px; height: 32px; }
+  .lb-rank { width: 30px; height: 30px; font-size: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-btn,
+  .lb-row {
+    transition: none;
+  }
+}

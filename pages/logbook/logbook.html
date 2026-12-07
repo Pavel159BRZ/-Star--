@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Борт-журнал — Космическая одиссея</title>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="logbook.css">
+</head>
+<body>
+
+  <!-- ===== Верхняя панель ===== -->
+  <header class="logbook-header">
+    <a class="back-btn" href="../main_menu/main_menu.html" aria-label="Назад в главное меню">
+      <img src="../../images/learning_page/arrow.png" class="back-arrow" alt="Назад">
+    </a>
+    <h1 class="page-title">БОРТ-ЖУРНАЛ</h1>
+    <span class="header-balancer" aria-hidden="true"></span>
+  </header>
+
+  <!-- ===== Главная панель ===== -->
+  <main class="logbook-panel" aria-label="Профиль игрока">
+
+    <button type="button" id="editProfileBtn" class="edit-profile-btn">
+      ✎ Редактировать
+    </button>
+
+    <section class="profile-block">
+      <div class="avatar-wrap">
+        <div id="profileAvatar" class="profile-avatar">
+          <img id="profileAvatarImg" src="../../images/logbook/avatar/ava_1.jpg" alt="Аватар пользователя">
+        </div>
+      </div>
+
+      <h2 id="profileNickname" class="profile-nickname">Кадет</h2>
+
+      <p id="profileExp" class="profile-exp">Очки: 0 EXP</p>
+      <p id="profileRole" class="profile-role">Статус: Кадет</p>
+    </section>
+
+    <nav class="profile-actions" aria-label="Действия профиля">
+      <button type="button" id="myWorksBtn" class="profile-btn">Мои работы</button>
+      <button type="button" id="settingsBtn" class="profile-btn">Настройки</button>
+    </nav>
+
+  </main>
+
+  <!-- ================= МОДАЛКА: РЕДАКТИРОВАНИЕ ПРОФИЛЯ ================= -->
+  <div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-backdrop" data-close="editModal"></div>
+    <div class="modal-window">
+      <h2 id="editModalTitle" class="modal-title">Редактировать профиль</h2>
+
+      <label class="modal-label" for="editNickname">Ник</label>
+      <input type="text" id="editNickname" class="modal-input" maxlength="20" placeholder="Введите ник">
+
+      <p class="modal-label">Аватар</p>
+      <div id="avatarChoices" class="avatar-choices">
+        <button type="button" class="avatar-choice" data-avatar="../../images/logbook/avatar/ava_1.jpg" aria-label="Аватар 1">
+          <img src="../../images/logbook/avatar/ava_1.jpg" alt="Аватар 1">
+        </button>
+        <button type="button" class="avatar-choice" data-avatar="../../images/logbook/avatar/ava_2.jpg" aria-label="Аватар 2">
+          <img src="../../images/logbook/avatar/ava_2.jpg" alt="Аватар 2">
+        </button>
+        <button type="button" class="avatar-choice" data-avatar="../../images/logbook/avatar/ava_3.jpg" aria-label="Аватар 3">
+          <img src="../../images/logbook/avatar/ava_3.jpg" alt="Аватар 3">
+        </button>
+        <button type="button" class="avatar-choice" data-avatar="../../images/logbook/avatar/ava_4.jpg" aria-label="Аватар 4">
+          <img src="../../images/logbook/avatar/ava_4.jpg" alt="Аватар 4">
+        </button>
+        <button type="button" class="avatar-choice" data-avatar="../../images/logbook/avatar/ava_5.jpg" aria-label="Аватар 5">
+          <img src="../../images/logbook/avatar/ava_5.jpg" alt="Аватар 5">
+        </button>
+      </div>
+
+      <p class="modal-hint">Или загрузите своё изображение:</p>
+
+      <input type="file" id="avatarUpload" class="avatar-upload-input" accept="image/*">
+      <label for="avatarUpload" class="avatar-upload-label" id="avatarUploadLabel">
+        Выбрать фото с устройства
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-modal btn-cancel" data-close="editModal">Отмена</button>
+        <button type="button" class="btn-modal btn-save" id="saveProfileBtn">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= МОДАЛКА: НАСТРОЙКИ ================= -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-backdrop" data-close="settingsModal"></div>
+    <div class="modal-window">
+      <h2 id="settingsModalTitle" class="modal-title">Настройки</h2>
+
+      <!-- ===== Блок ЗВУК ===== -->
+      <p class="modal-label">ЗВУК</p>
+
+      <div class="volume-row">
+        <label for="bgMusicVolume" class="volume-label">Фоновая музыка</label>
+        <input type="range" id="bgMusicVolume" class="volume-slider"
+               min="0" max="100" value="50" step="1">
+        <span class="volume-value" id="bgMusicVolumeValue">50%</span>
+      </div>
+
+      <div class="volume-row">
+        <label for="voiceoverVolume" class="volume-label">Озвучка обучения</label>
+        <input type="range" id="voiceoverVolume" class="volume-slider"
+               min="0" max="100" value="50" step="1">
+        <span class="volume-value" id="voiceoverVolumeValue">50%</span>
+      </div>
+
+      <div class="volume-row">
+        <label for="gameSfxVolume" class="volume-label">Звуки игр</label>
+        <input type="range" id="gameSfxVolume" class="volume-slider"
+               min="0" max="100" value="50" step="1">
+        <span class="volume-value" id="gameSfxVolumeValue">50%</span>
+      </div>
+
+      <hr class="modal-divider">
+
+      <!-- ===== Блок КОД АДМИНИСТРАТОРА ===== -->
+      <p class="modal-label">КОД АДМИНИСТРАТОРА</p>
+      <input type="password" id="adminCodeInput" class="modal-input" placeholder="Введите код доступа...">
+      <button type="button" id="adminCodeBtn" class="btn-modal btn-save">Активировать</button>
+
+      <p id="adminStatus" class="modal-hint"></p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-modal btn-cancel" data-close="settingsModal">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= МОДАЛКА: МОИ РАБОТЫ ================= -->
+  <div id="worksModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="worksModalTitle">
+    <div class="modal-backdrop" data-close="worksModal"></div>
+    <div class="modal-window">
+      <h2 id="worksModalTitle" class="modal-title">Мои работы</h2>
+      <p class="modal-hint">
+        Раздел «Мои работы» скоро откроется!<br>
+        Здесь будут храниться твои проекты.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal btn-cancel" data-close="worksModal">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= УВЕДОМЛЕНИЕ ================= -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="../../main.js"></script>
+  <script src="logbook.js"></script>
+</body>
+</html>

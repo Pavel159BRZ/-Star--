@@ -1,0 +1,495 @@
+/* ===== Базовый сброс ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Body: без внешних отступов, панель прилегает к краям ===== */
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100%;
+
+  background-image: url("../../images/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  color: #f0e6ff;
+}
+
+/* ===== Верхняя панель ===== */
+.learning-header {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  border-radius: 0;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 15px;
+
+  background: linear-gradient(to bottom, #7C45C9, #9D58FF);
+
+  border: none;
+  border-bottom: 2px solid rgba(190, 140, 255, 0.85);
+
+  padding: 12px 20px;
+
+  box-shadow:
+    0 4px 20px rgba(160, 90, 255, 0.55),
+    inset 0 0 25px rgba(120, 60, 220, 0.25);
+}
+
+/* ===== Круглая кнопка «Назад» ===== */
+.back-btn {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: clamp(36px, 4vw, 48px);
+  height: clamp(36px, 4vw, 48px);
+
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+
+  text-decoration: none;
+  line-height: 1;
+
+  transition: all 0.25s ease;
+}
+
+.back-btn:hover,
+.back-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.75);
+  outline: none;
+}
+
+/* ===== Стрелка кнопки «Назад» ===== */
+.back-arrow {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  transform: rotate(180deg);
+  pointer-events: none;
+}
+
+/* ===== Заголовок страницы ===== */
+.page-title {
+  justify-self: center;
+  text-align: center;
+
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: clamp(1.1rem, 2.6vw, 2rem);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+}
+
+/* Невидимый балансирующий блок справа */
+.header-balancer {
+  justify-self: end;
+  width: clamp(36px, 4vw, 48px);
+  height: clamp(36px, 4vw, 48px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ===== Главная панель с прокруткой ===== */
+.learning-panel {
+  margin: 40px;
+  width: calc(100% - 80px);
+
+  height: auto;
+  min-height: calc(100vh - 150px);
+
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  background: rgba(30, 10, 60, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(180, 120, 255, 0.75);
+  border-radius: 24px;
+
+  box-shadow:
+    0 0 25px rgba(160, 90, 255, 0.55),
+    inset 0 0 40px rgba(120, 60, 220, 0.25);
+}
+
+/* ===== Блок уровня (аккордеон) ===== */
+.level-block {
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(120, 70, 220, 0.45),
+    rgba(70, 30, 150, 0.35)
+  );
+  border: 2px solid rgba(190, 140, 255, 0.85);
+  box-shadow:
+    0 0 12px rgba(170, 110, 255, 0.55),
+    inset 0 0 18px rgba(150, 90, 255, 0.25);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.level-block.open,
+.level-block:hover {
+  border-color: #e0c4ff;
+  box-shadow:
+    0 0 22px rgba(200, 150, 255, 0.95),
+    0 0 45px rgba(160, 100, 255, 0.55),
+    inset 0 0 26px rgba(190, 130, 255, 0.35);
+}
+
+/* Заблокированный уровень */
+.level-block.locked {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.level-block.locked .level-header {
+  cursor: not-allowed;
+}
+
+/* ===== Шапка уровня ===== */
+.level-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  width: 100%;
+  padding: clamp(12px, 2vw, 20px);
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  color: #ffffff;
+  text-align: left;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: clamp(0.95rem, 2.1vw, 1.5rem);
+  line-height: 1.25;
+}
+
+.level-title {
+  flex: 1;
+}
+
+/* ===== Иконки ===== */
+.lock-icon,
+.cup-icon {
+  flex-shrink: 0;
+  width: clamp(28px, 4vw, 44px);
+  height: clamp(28px, 4vw, 44px);
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px rgba(200, 150, 255, 0.8));
+}
+
+/* ===== Стрелка уровня ===== */
+.level-arrow {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  transition: transform 0.3s ease;
+  transform: rotate(90deg);
+  pointer-events: none;
+}
+
+.level-block.open .level-arrow,
+.level-block.active .level-arrow,
+.level-header[aria-expanded="true"] .level-arrow {
+  transform: rotate(-90deg);
+}
+
+/* ===== Контент уровня ===== */
+.level-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 clamp(12px, 2vw, 20px) clamp(12px, 2vw, 20px);
+}
+
+.level-content[hidden] {
+  display: none;
+}
+
+/* ===== Ссылки эпизодов и квиза ===== */
+.episode-link,
+.quiz-link {
+  display: block;
+  text-decoration: none;
+  color: #ffffff;
+
+  padding: clamp(10px, 1.6vw, 14px) clamp(12px, 2vw, 18px);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(200, 160, 255, 0.55);
+
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  font-size: clamp(0.85rem, 1.8vw, 1.15rem);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+
+  transition: all 0.25s ease;
+}
+
+.episode-link:hover,
+.episode-link:focus-visible,
+.quiz-link:hover,
+.quiz-link:focus-visible {
+  background: rgba(200, 160, 255, 0.28);
+  border-color: #e0c4ff;
+  box-shadow:
+    0 0 16px rgba(200, 150, 255, 0.9),
+    inset 0 0 18px rgba(190, 130, 255, 0.35);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* Квиз — акцентный фиолетовый */
+.quiz-link {
+  background: rgba(140, 80, 255, 0.45);
+  border-color: #d9b8ff;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Заблокированная ссылка (квиз/эпизод) */
+.episode-link.locked,
+.quiz-link.locked {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ===== Финальный экзамен ===== */
+.final-exam {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  width: 100%;
+  padding: clamp(14px, 2vw, 22px);
+
+  text-decoration: none;
+  color: #ffffff;
+
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(155, 95, 255, 0.65),
+    rgba(95, 45, 190, 0.55)
+  );
+  border: 2px solid #e0c4ff;
+
+  box-shadow:
+    0 0 22px rgba(200, 150, 255, 0.85),
+    inset 0 0 26px rgba(190, 130, 255, 0.45);
+
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: clamp(0.95rem, 2.1vw, 1.5rem);
+  line-height: 1.25;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+
+  transition: all 0.25s ease;
+}
+
+.final-exam:hover,
+.final-exam:focus-visible {
+  transform: translateY(-2px);
+  border-color: #ffffff;
+  box-shadow:
+    0 0 28px rgba(220, 180, 255, 1),
+    0 0 55px rgba(170, 110, 255, 0.8),
+    inset 0 0 30px rgba(200, 150, 255, 0.55);
+  outline: none;
+}
+
+/* Заблокированный финальный экзамен */
+.final-exam.locked {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 600px) {
+  .learning-header {
+    grid-template-columns: auto 1fr auto;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .page-title {
+    white-space: normal;
+    font-size: clamp(0.95rem, 4vw, 1.4rem);
+  }
+
+  .level-header {
+    gap: 10px;
+  }
+
+  .learning-panel {
+    margin: 40px;
+    width: calc(100% - 80px);
+    border-radius: 18px;
+  }
+}
+
+@media (max-height: 480px) {
+  .page-title,
+  .level-header,
+  .final-exam {
+    font-size: clamp(0.8rem, 3.2vh, 1.2rem);
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Уважаем настройку «уменьшить движение» */
+@media (prefers-reduced-motion: reduce) {
+  .back-btn,
+  .level-block,
+  .level-header,
+  .episode-link,
+  .quiz-link,
+  .final-exam,
+  .level-arrow {
+    transition: none;
+  }
+  .episode-link:hover,
+  .quiz-link:hover,
+  .final-exam:hover {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   ФИКСАЦИЯ НАПРАВЛЕНИЙ СТРЕЛОК
+   Исходная arrow.png направлена вправо (>)
+   ============================================================ */
+
+/* 1. Кнопка «Назад» (.back-arrow): разворот влево (<) */
+.back-arrow {
+  transform: rotate(0deg) !important;
+}
+
+/* 2. Стрелка уровня — ЗАКРЫТ: смотрит вниз (v) */
+.level-header[aria-expanded="false"] img {
+  transform: rotate(270deg) !important;
+}
+
+/* 2а. Стрелка уровня — ОТКРЫТ: смотрит вверх (^) */
+.level-header[aria-expanded="true"] img {
+  transform: rotate(90deg) !important;
+}
+
+/* Плавный поворот стрелки уровня */
+.level-header img {
+  transition: transform 0.3s ease !important;
+}
+
+/* Замок и кубок не трогаем — они не должны вращаться */
+.level-header img.icon-lock,
+.level-header img.lock-icon,
+.level-header img.cup-icon {
+  transform: none !important;
+}
+
+/* ============================================================
+   ИКОНКИ ЗАМКОВ И КУБКОВ — размер и расположение
+   ============================================================ */
+
+/* 1. Меньший аккуратный размер всех иконок внутри кнопок */
+.level-header img,
+.quiz-link img,
+.final-exam img {
+  width: 18px !important;
+  height: 18px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+}
+
+/* 2. Текст слева, иконка — у правого края кнопки */
+.quiz-link,
+.final-exam {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+
+/* 3. Небольшой отступ иконки от правого края */
+.quiz-link img,
+.final-exam img {
+  margin-right: 10px !important;
+}
+
+/* 4. Замок и кубок не вращаем */
+.level-header img.lock-icon,
+.level-header img.cup-icon,
+.quiz-link img.lock-icon,
+.quiz-link img.cup-icon,
+.final-exam img.lock-icon,
+.final-exam img.cup-icon {
+  transform: none !important;
+}
+
+/* ============================================================
+   КУБОК НА ПРОЙДЕННЫХ ЭПИЗОДАХ И КВИЗАХ — вправо, 18x18
+   ============================================================ */
+
+/* Эпизоды: текст слева, иконка (если есть) — справа */
+.episode-link {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+
+/* Размер кубка/замка внутри эпизодов */
+.episode-link img {
+  width: 18px !important;
+  height: 18px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+  margin-right: 10px !important;
+}
+
+/* Не вращаем замок/кубок в эпизодах */
+.episode-link img.lock-icon,
+.episode-link img.cup-icon {
+  transform: none !important;
+}

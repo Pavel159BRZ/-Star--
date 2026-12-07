@@ -1,0 +1,317 @@
+/* ===== Базовый сброс ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ===== Фон страницы ===== */
+body {
+  background-image: url("../../images/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  margin: 40px;
+  width: calc(100vw - 80px);
+  height: calc(100vh - 80px);
+
+  font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  color: #f0e6ff;
+}
+
+/* ===== Космическая панель ===== */
+.main-panel {
+  width: 100%;
+  height: 100%;
+  padding: 25px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 25px;
+
+  background: rgba(30, 10, 60, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(180, 120, 255, 0.75);
+  border-radius: 24px;
+
+  box-shadow:
+    0 0 25px rgba(160, 90, 255, 0.55),
+    inset 0 0 40px rgba(120, 60, 220, 0.25);
+
+  overflow: hidden;
+}
+
+/* ===== Кнопки-плитки (базовые) ===== */
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  color: #ffffff;
+
+  padding: 10px;
+  border-radius: 18px;
+
+  /* По умолчанию — фиолетовый градиент (перекрывается фоновыми классами ниже) */
+  background: linear-gradient(
+    145deg,
+    rgba(120, 70, 220, 0.45),
+    rgba(70, 30, 150, 0.35)
+  );
+  border: 2px solid rgba(190, 140, 255, 0.85);
+
+  box-shadow:
+    0 0 12px rgba(170, 110, 255, 0.55),
+    inset 0 0 18px rgba(150, 90, 255, 0.25);
+
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  user-select: none;
+
+  /* Читаемость текста поверх любой картинки */
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+
+  /* Картинки красиво заполняют плитку, не искажаясь */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  font-size: clamp(0.85rem, 2.4vw, 2rem);
+
+  transition: all 0.25s ease;
+  will-change: transform, background-color, box-shadow;
+}
+
+/* =========================================================
+   ФОНОВЫЕ КАРТИНКИ КНОПОК
+   background-size: cover и no-repeat уже заданы в .tile,
+   здесь — только картинка, затемнение и точная центровка.
+   Меняйте второй процент в background-position, чтобы
+   подкрутить вертикальный фокус:
+      center 65%  → фокус ниже центра (видно низ/центр)
+      center 75%  → фокус ещё ниже
+      center 55%  → чуть ниже центра
+   ========================================================= */
+
+/* 1. ОБУЧЕНИЕ — фокус ниже центра (потолок уходит вверх) */
+.tile--learning {
+  background:
+    linear-gradient(rgba(15, 10, 35, 0.55), rgba(15, 10, 35, 0.55)),
+    url("../../images/main_menu/learning.jpeg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 70%;
+}
+
+/* 2. ТОПЛИВНЫЙ ЗАВОД — чуть ниже центра */
+.tile--fuel {
+  background:
+    linear-gradient(rgba(15, 10, 35, 0.55), rgba(15, 10, 35, 0.55)),
+    url("../../images/main_menu/fuel_factory.jpeg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 55%;
+}
+
+/* 3. ЗВЁЗДНАЯ БИТВА — чуть ниже центра */
+.tile--battle {
+  background:
+    linear-gradient(rgba(15, 10, 35, 0.55), rgba(15, 10, 35, 0.55)),
+    url("../../images/main_menu/star_battle.jpeg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 55%;
+}
+
+/* 4. ЗАЛ СЛАВЫ — чуть ниже центра */
+.tile--fame {
+  background:
+    linear-gradient(rgba(15, 10, 35, 0.55), rgba(15, 10, 35, 0.55)),
+    url("../../images/main_menu/hall_of_fame.jpeg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 55%;
+}
+
+/* 5. БОРТ-ЖУРНАЛ — фокус ниже центра */
+.tile--logbook {
+  background:
+    linear-gradient(rgba(15, 10, 35, 0.55), rgba(15, 10, 35, 0.55)),
+    url("../../images/main_menu/logbook.jpeg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 75%;
+}
+
+/* =========================================================
+   НАВЕДЕНИЕ (:hover / :focus-visible)
+   Кнопка НЕ меняет размер (только лёгкий подъём translateY(-2px)),
+   затемнение слабеет (0.55 → 0.25), неоновая рамка ярче.
+   background-position повторяем, чтобы фокус не сбрасывался.
+   ========================================================= */
+
+/* 1. ОБУЧЕНИЕ */
+.tile--learning:hover,
+.tile--learning:focus-visible {
+  transform: translateY(-2px);
+  border-color: #e0c4ff;
+  box-shadow:
+    0 0 22px rgba(200, 150, 255, 0.95),
+    0 0 45px rgba(160, 100, 255, 0.75),
+    0 0 70px rgba(130, 70, 255, 0.45),
+    inset 0 0 26px rgba(190, 130, 255, 0.50);
+  outline: none;
+  background:
+    linear-gradient(rgba(15, 10, 35, 0.25), rgba(15, 10, 35, 0.25)),
+    url("../../images/main_menu/learning.jpeg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 70%;
+}
+
+/* 2. ТОПЛИВНЫЙ ЗАВОД */
+.tile--fuel:hover,
+.tile--fuel:focus-visible {
+  transform: translateY(-2px);
+  border-color: #e0c4ff;
+  box-shadow:
+    0 0 22px rgba(200, 150, 255, 0.95),
+    0 0 45px rgba(160, 100, 255, 0.75),
+    0 0 70px rgba(130, 70, 255, 0.45),
+    inset 0 0 26px rgba(190, 130, 255, 0.50);
+  outline: none;
+  background:
+    linear-gradient(rgba(15, 10, 35, 0.25), rgba(15, 10, 35, 0.25)),
+    url("../../images/main_menu/fuel_factory.jpeg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 55%;
+}
+
+/* 3. ЗВЁЗДНАЯ БИТВА */
+.tile--battle:hover,
+.tile--battle:focus-visible {
+  transform: translateY(-2px);
+  border-color: #e0c4ff;
+  box-shadow:
+    0 0 22px rgba(200, 150, 255, 0.95),
+    0 0 45px rgba(160, 100, 255, 0.75),
+    0 0 70px rgba(130, 70, 255, 0.45),
+    inset 0 0 26px rgba(190, 130, 255, 0.50);
+  outline: none;
+  background:
+    linear-gradient(rgba(15, 10, 35, 0.25), rgba(15, 10, 35, 0.25)),
+    url("../../images/main_menu/star_battle.jpeg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 55%;
+}
+
+/* 4. ЗАЛ СЛАВЫ */
+.tile--fame:hover,
+.tile--fame:focus-visible {
+  transform: translateY(-2px);
+  border-color: #e0c4ff;
+  box-shadow:
+    0 0 22px rgba(200, 150, 255, 0.95),
+    0 0 45px rgba(160, 100, 255, 0.75),
+    0 0 70px rgba(130, 70, 255, 0.45),
+    inset 0 0 26px rgba(190, 130, 255, 0.50);
+  outline: none;
+  background:
+    linear-gradient(rgba(15, 10, 35, 0.25), rgba(15, 10, 35, 0.25)),
+    url("../../images/main_menu/hall_of_fame.jpeg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 55%;
+}
+
+/* 5. БОРТ-ЖУРНАЛ */
+.tile--logbook:hover,
+.tile--logbook:focus-visible {
+  transform: translateY(-2px);
+  border-color: #e0c4ff;
+  box-shadow:
+    0 0 22px rgba(200, 150, 255, 0.95),
+    0 0 45px rgba(160, 100, 255, 0.75),
+    0 0 70px rgba(130, 70, 255, 0.45),
+    inset 0 0 26px rgba(190, 130, 255, 0.50);
+  outline: none;
+  background:
+    linear-gradient(rgba(15, 10, 35, 0.25), rgba(15, 10, 35, 0.25)),
+    url("../../images/main_menu/logbook.jpeg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 75%;
+}
+
+/* Активное нажатие */
+.tile:active {
+  transform: translateY(0);
+  box-shadow:
+    0 0 14px rgba(180, 120, 255, 0.8),
+    inset 0 0 22px rgba(160, 100, 255, 0.5);
+}
+
+/* Мягкий блик по верхней кромке плитки */
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 2px 2px auto 2px;
+  height: 35%;
+  border-radius: 16px 16px 50% 50%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0)
+  );
+  pointer-events: none;
+}
+
+/* ===== Пятая кнопка — по центру третьего ряда ===== */
+.tile--logbook {
+  grid-column: 1 / span 2;
+  grid-row: 3;
+  justify-self: center;
+  width: 50%;
+  max-width: 100%;
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 600px) {
+  body {
+    margin: 40px;
+    width: calc(100vw - 80px);
+    height: calc(100vh - 80px);
+  }
+  .main-panel { border-radius: 18px; }
+  .tile { border-radius: 14px; }
+}
+
+@media (max-height: 480px) {
+  .tile {
+    font-size: clamp(0.7rem, 3.2vh, 1.4rem);
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile { transition: none; }
+  .tile:hover,
+  .tile:focus-visible { transform: none; }
+}

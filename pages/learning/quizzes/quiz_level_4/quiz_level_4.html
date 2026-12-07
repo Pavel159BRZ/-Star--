@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квиз Уровня 4 — Лунная база — Космическая одиссея</title>
+
+  <link rel="stylesheet" href="../../../../style.css">
+  <link rel="stylesheet" href="../quiz_common.css">
+</head>
+<body>
+
+  <main class="quiz-panel" aria-label="Квиз уровня 4">
+
+    <h1 class="quiz-title">Квиз Уровня 4 · Лунная база</h1>
+
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="quizProgressFill"></div>
+    </div>
+    <p class="quiz-progress-text" id="quizProgressText">Задание 1 из 5</p>
+
+    <!-- ЗАДАНИЕ 1 -->
+    <section class="quiz-step" id="step-1">
+      <h2 class="step-title">Задание 1: Что такое горизонт событий чёрной дыры?</h2>
+
+      <div class="choice-list" data-step="1">
+        <button type="button" class="choice-btn" data-choice="a">А) Внешняя оболочка звезды</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) Граница, за которой даже свет не может вырваться</button>
+        <button type="button" class="choice-btn" data-choice="c">В) Пояс астероидов вокруг дыры</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) Зона, где рождаются новые звёзды</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-1"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="1" disabled>Проверить</button>
+    </section>
+
+    <!-- ЗАДАНИЕ 2 -->
+    <section class="quiz-step hidden" id="step-2">
+      <h2 class="step-title">Задание 2: Сколько лет шла до Земли гравитационная волна, зафиксированная в 2015 году?</h2>
+
+      <div class="choice-list" data-step="2">
+        <button type="button" class="choice-btn" data-choice="a">А) 100 лет</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) 1,3 миллиарда лет</button>
+        <button type="button" class="choice-btn" data-choice="c">В) 4,2 световых года</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) 13,8 миллиардов лет</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-2"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="2" disabled>Проверить</button>
+    </section>
+
+    <!-- ЗАДАНИЕ 3 -->
+    <section class="quiz-step hidden" id="step-3">
+      <h2 class="step-title">Задание 3: Сколько времени займёт полёт на Марс туда и обратно?</h2>
+
+      <div class="choice-list" data-step="3">
+        <button type="button" class="choice-btn" data-choice="a">А) 6 месяцев</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) 1 год</button>
+        <button type="button" class="choice-btn" data-choice="c">В) ~2,5 года</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) 10 лет</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-3"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="3" disabled>Проверить</button>
+    </section>
+
+    <!-- ЗАДАНИЕ 4 -->
+    <section class="quiz-step hidden" id="step-4">
+      <h2 class="step-title">Задание 4: Почему для посадки на Марс не подходят парашюты?</h2>
+
+      <div class="choice-list" data-step="4">
+        <button type="button" class="choice-btn" data-choice="a">А) На Марсе нет гравитации</button>
+        <button type="button" class="choice-btn" data-choice="b">Б) Атмосфера слишком тонкая для торможения</button>
+        <button type="button" class="choice-btn" data-choice="c">В) Парашюты запрещены международным правом</button>
+        <button type="button" class="choice-btn" data-choice="d">Г) На Марсе слишком сильный ветер</button>
+      </div>
+
+      <p class="step-feedback" id="feedback-4"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="4" disabled>Проверить</button>
+    </section>
+
+    <!-- ЗАДАНИЕ 5 — ПЕРЕТАСКИВАНИЕ РАКЕТ -->
+    <section class="quiz-step hidden" id="step-5">
+      <h2 class="step-title">Задание 5: Перетащи ракету к её характеристике</h2>
+      <p class="step-hint">Перетаскивай элементы или тапай: сначала ракету слева, затем зону справа. Клик по ракете в зоне вернёт её обратно.</p>
+
+      <div class="match-layout">
+        <div class="match-planets" id="rocketParts">
+          <div class="planet-chip" draggable="true" data-answer="soyuz">«Союз-5»</div>
+          <div class="planet-chip" draggable="true" data-answer="amur">«Амур»</div>
+          <div class="planet-chip" draggable="true" data-answer="starship">Starship</div>
+        </div>
+
+        <div class="match-descriptions">
+          <div class="drop-zone" data-correct="soyuz">
+            <span class="drop-text">Самый мощный жидкостный двигатель РД-171МВ</span>
+          </div>
+          <div class="drop-zone" data-correct="amur">
+            <span class="drop-text">Возвращаемая первая ступень, топливо: газ + кислород</span>
+          </div>
+          <div class="drop-zone" data-correct="starship">
+            <span class="drop-text">Самая большая ракета в истории, высота 120 метров</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="step-feedback" id="feedback-5"></p>
+      <button type="button" class="btn-quiz-action"
+              data-action="check" data-step="5" disabled>Проверить</button>
+    </section>
+
+    <!-- КОНЕЦ -->
+    <section class="quiz-step hidden" id="step-final">
+      <div class="quiz-result">
+        <h2 class="result-title">Миссия «Лунная база» успешно завершена!</h2>
+        <p class="result-subtitle">
+          Твои знания о гравитации и ракетостроении помогут человечеству
+          продвинуться дальше вглубь Галактики!
+        </p>
+        <p class="result-score">
+          Правильных ответов: <span id="resultCorrect">0</span> из 5
+        </p>
+        <p class="result-exp">Начислено <strong>+100 EXP</strong></p>
+        <a href="../../learning.html" class="btn-back">← Вернуться к уровням</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../../../../main.js"></script>
+  <script src="quiz_4.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зал славы — Космическая одиссея</title>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="hall_of_fame.css">
+</head>
+<body>
+
+  <!-- ===== Верхняя панель ===== -->
+  <header class="hof-header">
+    <a class="back-btn" href="../main_menu/main_menu.html" aria-label="Назад в главное меню">
+      <img src="../../images/learning_page/arrow.png" class="back-arrow" alt="Назад">
+    </a>
+    <h1 class="page-title">ЗАЛ СЛАВЫ</h1>
+    <span class="header-balancer" aria-hidden="true"></span>
+  </header>
+
+  <!-- ===== Две панели ===== -->
+  <main class="hof-container" aria-label="Таблицы лидеров">
+
+    <!-- Левая: Обучение -->
+    <section class="hof-panel" aria-labelledby="learningTitle">
+      <h2 id="learningTitle" class="hof-title">ОБУЧЕНИЕ</h2>
+      <div id="learningLeaderboard" class="leaderboard"></div>
+    </section>
+
+    <!-- Правая: Топливный завод -->
+    <section class="hof-panel" aria-labelledby="fuelTitle">
+      <h2 id="fuelTitle" class="hof-title">ТОПЛИВНЫЙ ЗАВОД</h2>
+      <div id="fuelLeaderboard" class="leaderboard"></div>
+    </section>
+
+  </main>
+
+  <script src="../../main.js"></script>
+  <script src="hall_of_fame.js"></script>
+</body>
+</html>
